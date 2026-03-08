@@ -1,0 +1,133 @@
+---
+description: GitHub deployment workflow for Cariso25M repository
+globs: **/*
+alwaysApply: false
+---
+
+# GitHub Deployment Guide
+
+Deploy code to: `git@github.com:Stryda4/Cariso25M.git`
+
+## Pre-Deployment Checklist
+
+Before pushing to GitHub:
+
+1. **Test locally** - Ensure all changes work as expected
+2. **Check for secrets** - Never commit `.env` files or API keys
+3. **Review changes** - Use `git status` and `git diff` to review what's being committed
+4. **Linter errors** - Fix any linting issues before committing
+
+## Standard Deployment Workflow
+
+```bash
+# Check current status
+git status
+
+# Stage all changes
+git add .
+
+# Or stage specific files
+git add path/to/file
+
+# Commit with descriptive message
+git commit -m "Brief description of changes"
+
+# Push to main branch
+git push origin main
+
+# Or push to a feature branch
+git push origin feature-branch-name
+```
+
+## Branch Strategy
+
+- `main` - Production-ready code
+- `develop` - Development branch (if using)
+- `feature/*` - Feature branches
+- `hotfix/*` - Urgent fixes
+
+## Commit Message Guidelines
+
+Format: `type: brief description`
+
+Types:
+- `feat:` - New feature
+- `fix:` - Bug fix
+- `docs:` - Documentation changes
+- `style:` - Formatting, missing semicolons, etc.
+- `refactor:` - Code restructuring
+- `test:` - Adding or updating tests
+- `chore:` - Maintenance tasks
+
+Examples:
+```bash
+git commit -m "feat: add vehicle search functionality"
+git commit -m "fix: correct finance calculator rounding error"
+git commit -m "docs: update README with deployment instructions"
+```
+
+## First-Time Repository Setup
+
+If repository not yet initialized:
+
+```bash
+# Initialize git repository
+git init
+
+# Add remote
+git remote add origin git@github.com:Stryda4/Cariso25M.git
+
+# Create initial commit
+git add .
+git commit -m "chore: initial commit"
+
+# Push to GitHub
+git branch -M main
+git push -u origin main
+```
+
+## Common Scenarios
+
+### Deploy Current Changes
+```bash
+git add .
+git commit -m "feat: implement new feature"
+git push origin main
+```
+
+### Create Feature Branch
+```bash
+git checkout -b feature/new-feature
+# Make changes
+git add .
+git commit -m "feat: add new feature"
+git push origin feature/new-feature
+```
+
+### Pull Latest Changes
+```bash
+git pull origin main
+```
+
+### Undo Last Commit (Not Pushed)
+```bash
+git reset --soft HEAD~1
+```
+
+## Files to Never Commit
+
+- `.env` - Environment variables
+- `node_modules/` - Dependencies
+- `.next/` - Build output
+- `*.log` - Log files
+- `dist/` or `build/` - Compiled code
+
+Ensure these are in `.gitignore`
+
+## Deployment Reminders
+
+- ✅ Test changes locally first
+- ✅ Use clear, descriptive commit messages
+- ✅ Pull before pushing to avoid conflicts
+- ✅ Review `.gitignore` for sensitive files
+- ✅ Consider using pull requests for major changes
